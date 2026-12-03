@@ -10,7 +10,7 @@ export function EnrollForm({ courseId }: { courseId: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) { // 11 Form for submitting a student's enrollment in a course. The form includes an input for the student's name and a submit button. When the form is submitted, a POST request is sent to the server to create a new enrollment record. The form displays different messages based on the status of the submission, including success, validation errors, and general errors.
     e.preventDefault();
     setStatus("sending");
     try {

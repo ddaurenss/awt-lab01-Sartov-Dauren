@@ -1,5 +1,24 @@
 # BookHouse — Course Catalog
 
+## Lab 9 — Sign in and account
+
+The frontend now authenticates against `course-catalog-api`. Start the API with
+its Lab 9 database migration and demo users, then set these variables in
+`.env.local` (the second is used by existing browser-side catalog actions):
+
+```dotenv
+API_URL=http://localhost:8000
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+Run `npm run dev`, open `/login`, and sign in with one of the accounts listed in
+the API README. `/account` calls `/me` from the server before rendering. The
+JWT is stored in an `HttpOnly`, `SameSite=Lax` cookie, with `Secure` enabled in
+production. `proxy.ts` redirects when the cookie is absent; the data access
+layer validates it with the API, so a forged cookie cannot open the account.
+Logout deletes the browser cookie. The bearer token itself remains valid until
+its 15-minute expiration.
+
 Next.js App Router and TypeScript project, adapted into a book catalog. The frontend uses local data from `lib/courses.ts`; the FastAPI backend is a separate Lab 4 project.
 
 ## Run locally

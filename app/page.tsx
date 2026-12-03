@@ -117,6 +117,7 @@ export default function HomePage() {
         </div>
       </section>
 
+
       {/* 3. Featured Bestsellers Showcase */}
       <section className="rounded-3xl border border-red-100 bg-white p-8 md:p-12 shadow-sm space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">

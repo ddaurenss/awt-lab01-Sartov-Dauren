@@ -14,7 +14,7 @@ async function fetcher(url: string): Promise<Course[]> {
 export function ElectiveFilter() {
   const [onlyElective, setOnlyElective] = useState(false);
   const query = onlyElective ? "?is_elective=true" : "";
-  const { data, error, isLoading } = useSWR(`${process.env.NEXT_PUBLIC_API_URL}/courses${query}`, fetcher);
+  const { data, error, isLoading } = useSWR(`${process.env.NEXT_PUBLIC_API_URL}/courses${query}`, fetcher); // 8 An SWR filter for fetching courses from the server. If the `onlyElective` flag is set, an `is_elective=true` query parameter is added to retrieve only elective courses. `useSWR` returns the data, errors, and loading state.
   return <div className="space-y-5">
     <label className="flex items-center gap-2"><input type="checkbox" checked={onlyElective} onChange={e => setOnlyElective(e.target.checked)} />Electives only</label>
     {error && <p role="alert" className="text-red-600">Failed to load courses</p>}

@@ -9,6 +9,7 @@ export default function LikeButton({ courseId, initialLikes }: { courseId: strin
   const [failed, setFailed] = useState(false);
 
   async function handleClick() {
+    // 10 like button that sends a POST request to the server to increment the like count for a course. The button is disabled while the request is pending, and an error message is displayed if the request fails.
     setPending(true);
     setFailed(false);
     try {
